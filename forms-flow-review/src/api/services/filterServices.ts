@@ -153,10 +153,16 @@ export const fetchServiceTaskList = (
             clearTableData(dispatch);
           } else {
             const taskListFromResponse = _embedded["task"]; // Gets the task array
+            const assigneeList = _embedded.assignee ?? [];
             const taskCount = {
               count: responseData[0]?.count,
             };
-            let taskData = taskListFromResponse;
+            let taskData = taskListFromResponse.map((task) => ({
+              ...task,
+              assigneeRef:
+                assigneeList.find((assignee) => assignee.id === task.assignee) ??
+                null,
+            }));
             if (taskIdToRemove) {
               //if the list has the task with taskIdToRemove remove that task and decrement
               if (
