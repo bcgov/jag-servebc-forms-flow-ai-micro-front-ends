@@ -67,6 +67,12 @@ export interface Task {
   name?: string;
   created?: string;
   assignee?: string;
+  assigneeRef?: {
+    id: string;
+    firstName?: string;
+    lastName?: string;
+    email?: string;
+  } | null;
   _embedded?: {
     variable?: Array<{ name: string; value: any }>;
     candidateGroups?: Array<{ groupId: string }>;

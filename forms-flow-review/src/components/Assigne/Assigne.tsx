@@ -228,11 +228,14 @@ const TaskAssigneeManager = ({ task, isFromTaskDetails=false, minimized=false, r
   };
 
   // Use effectiveTask for currentValue calculation
+  const assigneeRefName = effectiveTask?.assigneeRef?.firstName && effectiveTask?.assigneeRef?.lastName
+    ? `${effectiveTask.assigneeRef.lastName}, ${effectiveTask.assigneeRef.firstName}`
+    : effectiveTask?.assigneeRef?.email ?? effectiveTask?.assignee;
   const currentValue = !effectiveTask?.assignee
     ? "unassigned"
     : effectiveTask.assignee === userDetails?.preferred_username
     ? "me"
-    : effectiveTask.assignee;
+    : assigneeRefName;
 
   const userList = useSelector((state: any) => state.task?.userList);
   const displayedValue = overrideValue ?? currentValue;
@@ -247,7 +250,10 @@ const TaskAssigneeManager = ({ task, isFromTaskDetails=false, minimized=false, r
   // This ensures our ref stays in sync with the actual state
   useEffect(() => {
     if (effectiveTask?.assignee) {
-      const assigneeValue = effectiveTask.assignee === userDetails?.preferred_username ? 'me' : effectiveTask.assignee;
+      const assigneeRefName = effectiveTask?.assigneeRef?.firstName && effectiveTask?.assigneeRef?.lastName
+        ? `${effectiveTask.assigneeRef.lastName}, ${effectiveTask.assigneeRef.firstName}`
+        : effectiveTask?.assigneeRef?.email ?? effectiveTask?.assignee;
+      const assigneeValue = effectiveTask.assignee === userDetails?.preferred_username ? 'me' : assigneeRefName;
       lastAssignedUserRef.current = assigneeValue;
     } else {
       // Task is unassigned
